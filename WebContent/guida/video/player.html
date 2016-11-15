@@ -1,0 +1,48 @@
+<html>
+<!--
+	Pagina richimata per visualizzare i video.
+	Si aspetta una get con un parametro video contenente il percorso per il video
+	player.html?video=./ps/obi.m4v
+
+-->
+<head>
+	<script type="text/javascript">
+		var QueryString = function () {
+			  // This function is anonymous, is executed immediately and 
+			  // the return value is assigned to QueryString!
+			  var query_string = {};
+			  var query = window.location.search.substring(1);
+			  var vars = query.split("&");
+			  for (var i=0;i<vars.length;i++) {
+				var pair = vars[i].split("=");
+					// If first entry with this name
+				if (typeof query_string[pair[0]] === "undefined") {
+				  query_string[pair[0]] = decodeURIComponent(pair[1]);
+					// If second entry with this name
+				} else if (typeof query_string[pair[0]] === "string") {
+				  var arr = [ query_string[pair[0]],decodeURIComponent(pair[1]) ];
+				  query_string[pair[0]] = arr;
+					// If third or later entry with this name
+				} else {
+				  query_string[pair[0]].push(decodeURIComponent(pair[1]));
+				}
+			  } 
+			  return query_string;
+			}();
+			
+			function caricaVideo(){
+					var video = document.getElementById('player');
+					var source = document.createElement('source');
+					source.setAttribute('src', QueryString.video);
+					video.appendChild(source);
+					video.play();
+			}
+	</script>
+</head>
+<body style="background-color:black;text-align:center;margin:0px;" onload="caricaVideo()">
+<video id="player" autoplay style="width:960px;margin-top:10px;" type="video/mp4" controls>
+  Si è verificato un problema nella visualizzazione del video o stai aprendolo con un browser non compatibile.
+  Contatta SINCOS per le verifiche.
+</video>
+</body>
+</html>
